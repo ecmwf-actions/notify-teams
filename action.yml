@@ -1,11 +1,8 @@
 name: Notify Teams
-description: |
-  A Github action that notifies about workflow status via Microsoft Teams.
+description: 'Deprecated: use ecmwf/notify-teams instead.'
 inputs:
   incoming_webhook:
-    description:
-      Public URL of the Microsoft Teams incoming webhook. To get the value, make sure that channel in Teams
-      has the appropriate connector set up.
+    description: Public URL of the Microsoft Teams incoming webhook. To get the value, make sure that channel in Teams has the appropriate connector set up.
     required: true
   notify_on:
     description: The list of states to notify on. Allowed values are `failure`, `fixed` and `success`.
@@ -25,9 +22,7 @@ inputs:
     description: The list of dependent job contexts, must be encoded as JSON.
     required: false
   repository:
-    description:
-      The currently checked out source repository name. Repository names should follow the standard Github
-      `owner/name` format.
+    description: The currently checked out source repository name. Repository names should follow the standard Github `owner/name` format.
     required: true
     default: ${{ github.repository }}
   branch:
@@ -54,16 +49,11 @@ inputs:
     description: Github access token, with `actions:read` scope.
     required: true
     default: ${{ github.token }}
-
-outputs:
-  jobs:
-    description: List of considered jobs and their stats.
-  workflow_status:
-    description: Status of the previous workflow run.
-  previous_conclusion:
-    description: Conclusion of the previous workflow run.
-  message_sent:
-    description: Whether or not the message has been sent.
 runs:
-  using: node16
-  main: dist/index.js
+  using: composite
+  steps:
+  - name: Deprecated
+    shell: bash
+    run: |
+      echo "::error::ecmwf-actions/notify-teams is deprecated: use ecmwf/notify-teams instead."
+      exit 1
